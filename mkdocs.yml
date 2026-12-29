@@ -1,0 +1,37 @@
+site_name: causalkit
+site_description: Validate treatment-effect estimates on observational data
+repo_url: https://github.com/kalyanipande8/causalkit
+repo_name: kalyanipande8/causalkit
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      toggle: { icon: material/brightness-7, name: Switch to dark mode }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      toggle: { icon: material/brightness-4, name: Switch to light mode }
+  features: [navigation.sections, navigation.top, content.code.copy]
+nav:
+  - Home: index.md
+  - Choosing an estimator: estimators.md
+  - Diagnostics: diagnostics.md
+  - Benchmarks: benchmarks.md
+  - API reference: api.md
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - tables
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            show_source: true
+            docstring_style: google
+            heading_level: 3

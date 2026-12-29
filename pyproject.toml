@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "causalkit"
-version = "0.1.0"
-description = "Cross-fitted TMLE, AIPW, and IPTW estimators for observational treatment-effect estimation, with overlap and negative-control diagnostics."
+version = "0.2.0"
+description = "Validate treatment-effect estimates on observational data: cross-fitted TMLE, AIPW, IPTW, DML, overlap weights and matching, benchmarked against a known truth and against DoWhy and EconML."
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
@@ -16,7 +16,22 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0"]
+dev = ["pytest>=7.0", "ruff>=0.4"]
+benchmark = ["dowhy>=0.11", "econml>=0.15"]
+docs = ["mkdocs-material>=9.5", "mkdocstrings[python]>=0.24"]
+all = ["causalkit[dev,benchmark,docs]"]
+
+[project.urls]
+Homepage = "https://github.com/kalyanipande8/causalkit"
+Documentation = "https://kalyanipande8.github.io/causalkit/"
+Changelog = "https://github.com/kalyanipande8/causalkit/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
